@@ -954,7 +954,6 @@ html[lang="en"] .copy { font-family: var(--f-lat); }
 
   .skill-row { grid-template-columns: 1fr; gap: 6px; }
   .exp { grid-template-columns: 1fr; gap: 6px; }
-  .exp-meta { order: 2; }
 
   .hero-cta .btn, .contact .btn-lg { width: 100%; justify-content: center; }
 }
