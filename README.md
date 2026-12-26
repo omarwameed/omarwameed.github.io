@@ -27,7 +27,7 @@ ivory in the light theme.
 | `js/barcode.js` | Code 128 encoder for the barcode demo |
 | `fonts/` | Reem Kufi and Readex Pro (variable), self hosted, Arabic and Latin subsets |
 | `img/loyalty/` | Loyalty platform screens. `hero-*` are larger, for the lens |
-| `img/og.png` | Share image |
+| `img/og.jpg` | Share image |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare static assets config |
 
 ## Language switching
