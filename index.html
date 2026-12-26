@@ -2,313 +2,279 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>عمر وميض | دعم تقني ومطوّر Full Stack</title>
-<meta name="description" content="عمر وميض، دعم تقني ومطوّر Full Stack من بغداد. يحل مشاكل الأجهزة والبرامج، ويبني تطبيقات ويب متجاوبة بـ React و Next.js و TypeScript.">
+<meta name="description" content="عمر وميض، دعم تقني ومطوّر Full Stack من بغداد. يحل مشاكل الأجهزة والبرامج، ويبني تطبيقات ويب بـ React و Next.js و TypeScript.">
 <meta property="og:title" content="عمر وميض | دعم تقني ومطوّر Full Stack">
-<meta property="og:description" content="من شاشة الموظف لحد سطر الكود: دعم تقني، وتطبيقات ويب تنفتح وتنجرّب.">
+<meta property="og:description" content="أحل مشاكل الأجهزة والبرامج للموظفين، وأبني تطبيقات ويب بـ React و Next.js و TypeScript.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omarwameed.github.io/">
 <meta property="og:image" content="https://omarwameed.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cg style='mix-blend-mode:screen'%3E%3Ccircle cx='16' cy='12' r='8' fill='%23ff3d30'/%3E%3Ccircle cx='12' cy='19' r='8' fill='%231fd655' style='mix-blend-mode:screen'/%3E%3Ccircle cx='20' cy='19' r='8' fill='%233d78ff' style='mix-blend-mode:screen'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preload" href="fonts/Alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1B1E23">
+<link rel="canonical" href="https://omarwameed.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1E23'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='%23ECE6DB' stroke='%23D9A766' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ReemKufi-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ReadexPro-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-/* Set before first paint, so a saved light theme never flashes dark. */
+/* Before first paint: saved theme, and hold the page a moment if English was chosen. */
 (function (d) {
-  var t = null;
-  try { t = localStorage.getItem("ow.theme"); } catch (e) {}
-  d.setAttribute("data-theme", t === "light" ? "light" : "dark");
   d.classList.add("js");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("calm");
+  try {
+    if (localStorage.getItem("ow.theme") === "light") d.dataset.theme = "light";
+    if (localStorage.getItem("ow.lang") === "en") { d.classList.add("lang-wait"); setTimeout(function () { d.classList.remove("lang-wait"); }, 1500); }
+  } catch (e) {}
 })(document.documentElement);
 </script>
-<link rel="stylesheet" href="styles.css?v=2026-12-26b">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/closing.css">
+<link rel="modulepreload" href="js/site.js">
+<link rel="modulepreload" href="js/en.js">
+<link rel="modulepreload" href="js/focus.js">
+<link rel="modulepreload" href="js/nav.js">
+<link rel="modulepreload" href="js/lens.js">
+<link rel="modulepreload" href="js/projects.js">
+<link rel="modulepreload" href="js/barcode.js">
+<link rel="modulepreload" href="js/profile.js">
+<link rel="modulepreload" href="js/closing.js">
 </head>
 <body>
-
 <a class="skip" href="#projects" data-i18n="skip">تجاوز إلى المشاريع</a>
 
-<header class="corners">
-  <a class="brand" href="#top" data-i18n="brandName">عمر وميض</a>
-  <div class="tools-top">
-    <button type="button" id="langBtn"><span id="langLabel">English</span></button>
-    <button type="button" id="themeBtn">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path class="ic-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
-        <g class="ic-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
-      </svg>
-    </button>
+<header class="topbar">
+  <a href="#top" data-i18n="name">عمر وميض</a>
+  <div class="dock-tools">
+    <button class="tool" type="button" data-lang lang="en">English</button>
+    <button class="tool" type="button" data-theme-toggle aria-label="التبديل للوضع الفاتح"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
-<!-- One navigation: a rail of ticks at the side on wide screens, a bar at the bottom on phones. -->
-<nav class="rail" aria-label="التنقل الرئيسي" data-i18n-aria="navMain">
-  <a href="#projects" data-spy="projects"><span data-i18n="navProjects">المشاريع</span></a>
-  <a href="#skills" data-spy="skills"><span data-i18n="navSkills">المهارات</span></a>
-  <a href="#experience" data-spy="experience"><span data-i18n="navExperience">الخبرة</span></a>
-  <a href="#certs" data-spy="certs"><span data-i18n="navCerts">الشهادة</span></a>
-  <a href="#contact" data-spy="contact"><span data-i18n="navContact">التواصل</span></a>
-</nav>
-
-<main id="top">
-
-  <!-- HERO: the name is drawn by the pixel canvas over .px-name. The text stays in the
-       page for screen readers and shows itself if WebGL is missing. -->
-  <section class="hero" id="hero">
-    <p class="px px-name" data-pixels="name"><span data-i18n="pixelName">عمر</span></p>
-    <div class="hero-copy">
-      <h1 data-i18n="heroTitle">من شاشة الموظف لحد سطر الكود.</h1>
-      <div>
-        <p data-i18n="heroSub">عمر وميض، دعم تقني ومطوّر Full Stack من بغداد. أحل مشاكل الأجهزة والبرامج للموظفين، وأبني تطبيقات ويب بـ React و Next.js و TypeScript.</p>
-        <p class="acts">
-          <a class="btn" href="#projects" data-magnet><span data-i18n="ctaProjects">جرّب المشاريع</span></a>
-          <a class="link" href="Omar_Wameed_Resume.pdf" download data-i18n="ctaCv">نزّل السيرة الذاتية</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECT 1: the same pixels fly in and build the dashboard, then the real screen takes over. -->
-  <section id="projects" class="projects">
-    <div class="stage" id="stage">
-      <div class="stage-in">
-        <h2 class="stage-title" data-i18n="p1Title">منصة إدارة ولاء العملاء</h2>
-        <div class="screen px" data-pixels="screen" id="screen">
-          <img class="on" data-view="dashboard" width="1440" height="900" data-i18n-alt="altDash" alt="لوحة التحكم: إجمالي العملاء، مبيعات اليوم، النقاط، وأداء المبيعات">
-          <img data-view="purchases" width="1440" height="900" data-i18n-alt="altPurch" alt="صفحة المشتريات: جدول الفواتير والمبالغ والنقاط">
-          <img data-view="rewards" width="1440" height="900" data-i18n-alt="altRew" alt="صفحة المكافآت: هدايا وخصومات وعدد نقاط كل وحدة">
-        </div>
-        <div class="views" role="group" aria-label="شاشات المنصة" data-i18n-aria="viewsAria">
-          <button type="button" data-go="0" aria-pressed="true"><b data-i18n="v1">لوحة التحكم</b><span data-i18n="v1b">المبيعات والنقاط والعملاء بنظرة وحدة.</span></button>
-          <button type="button" data-go="1" aria-pressed="false"><b data-i18n="v2">المشتريات</b><span data-i18n="v2b">كل فاتورة وكم نقطة أضافت للزبون.</span></button>
-          <button type="button" data-go="2" aria-pressed="false"><b data-i18n="v3">المكافآت</b><span data-i18n="v3b">النقاط تتبدّل بهدايا وخصومات.</span></button>
+<main>
+  <section class="hero" id="top">
+    <div class="hero-pin">
+      <div class="hero-scene"><img alt="لوحة تحكم منصة ولاء العملاء اللي بناها عمر: العملاء ومبيعات اليوم والنقاط" data-i18n-alt="heroAlt" width="1440" height="900" fetchpriority="high"><noscript><img src="img/loyalty/hero-ar.webp" width="2400" height="1500" alt=""></noscript></div>
+      <div class="hero-copy">
+        <h1 data-focus data-i18n="name">عمر وميض</h1>
+        <p class="role" data-focus style="--i:1" data-i18n="role">دعم تقني ومطوّر Full Stack</p>
+        <p class="intro" data-focus style="--i:2" data-i18n="intro">أحل مشاكل الأجهزة والبرامج للموظفين، وأبني تطبيقات ويب بـ React و Next.js و TypeScript.</p>
+        <div class="row" data-focus style="--i:3">
+          <a class="btn" href="#projects" data-i18n="seeProjects">شوف المشاريع</a>
+          <a class="link" href="Omar_Wameed_Resume.pdf" download data-i18n="getCv">نزّل السيرة</a>
         </div>
       </div>
     </div>
-
-    <div class="w p1-more">
-      <p class="lead" data-words data-i18n="p1Body">كل عملية شراء تتحول لنقاط، وكل نقطة تقرّب الزبون من مكافأة. العملاء والمكافآت والمشتريات والإشعارات كلها تنتابع من لوحة وحدة.</p>
-      <div class="p1-facts">
-        <ul class="points">
-          <li data-i18n="p1F1">عربي وإنجليزي كامل، واتجاه RTL مضبوط</li>
-          <li data-i18n="p1F2">مخططات تبيّن أداء المبيعات بنظرة وحدة</li>
-          <li data-i18n="p1F3">تنبّهك بالزبائن القريبين من المستوى الأعلى</li>
-          <li data-i18n="p1F4">تلبس هوية أي متجر بدون ما تنبني من جديد</li>
-        </ul>
-        <div>
-          <p data-i18n="p1Kicker">عمل حر لمتجر إكسسوارات</p>
-          <p class="stack" dir="ltr">Next.js, React, TypeScript, Tailwind CSS, Zustand</p>
-          <a class="btn" href="https://honor-loyalty-platform.websiteiq.workers.dev/" target="_blank" rel="noopener" data-magnet><span data-i18n="ctaOpen1">افتح المنصة</span></a>
-        </div>
-      </div>
-    </div>
-
-    <!-- PROJECT 2: a slider walks the deal through the three steps the system covers. -->
-    <article class="w p2">
-      <header>
-        <h2 class="conv" data-i18n="p2Title">نظام المبيعات والتوظيف</h2>
-        <p data-i18n="p2Body">وكالة التوظيف تبيع وتوظّف وتحاسب بنفس الوقت. عشر صفحات تغطي الطريق كله، من أول اتصال لآخر فاتورة.</p>
-      </header>
-      <div class="deal" id="deal">
-        <ol>
-          <li data-i18n="d1">اتصال</li>
-          <li data-i18n="d2">مرشّح</li>
-          <li data-i18n="d3">فاتورة</li>
-        </ol>
-        <input type="range" id="dealRange" min="0" max="100" value="0" step="1" aria-label="حرّك الصفقة بين المراحل" data-i18n-aria="dealAria">
-        <p class="hint" data-i18n="dealHint">اسحب المربع وشوف الصفقة تمشي.</p>
-      </div>
-      <div class="p1-facts">
-        <ul class="points">
-          <li data-i18n="p2F1">تسحب الصفقة بين مراحل البيع على لوحة كانبان</li>
-          <li data-i18n="p2F2">العمولات وفترة الضمان تنحسب تلقائياً</li>
-          <li data-i18n="p2F3">عقود وفواتير تنطبع بهوية الشركة</li>
-          <li data-i18n="p2F4">ينقلب بين العربي والإنجليزي بضغطة</li>
-        </ul>
-        <div>
-          <p data-i18n="p2Kicker">بُني في شركة درجة للتوظيف</p>
-          <p class="stack" dir="ltr">JavaScript, HTML5, CSS3, LocalStorage</p>
-          <a class="btn" href="https://sales-recruitment-crm.websiteiq.workers.dev/" target="_blank" rel="noopener" data-magnet><span data-i18n="ctaOpen2">افتح النظام</span></a>
-        </div>
-      </div>
-    </article>
-
-    <!-- PROJECT 3: a working Code 128 generator, drawn edge to edge. -->
-    <article class="p3">
-      <svg class="bars" id="bars" preserveAspectRatio="none" role="img" aria-labelledby="barsLabel"></svg>
-      <div class="w p3-in">
-        <div>
-          <h2 class="conv" data-i18n="p3Title">منصة SaaS لتوليد الباركود</h2>
-          <p data-i18n="p3Body">منصة ويب تولّد الباركود بشكل ديناميكي، بواجهة نظيفة ومتجاوبة.</p>
-          <p class="stack" dir="ltr">React, JavaScript, HTML5, CSS3</p>
-        </div>
-        <div class="try">
-          <label for="barInput" id="barsLabel" data-i18n="barLabel">اكتب أي شي بالإنجليزي أو أرقام، ويصير باركود Code 128</label>
-          <input id="barInput" type="text" dir="ltr" maxlength="24" value="OMAR WAMEED" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="barNote">
-          <p id="barNote" class="hint" aria-live="polite" data-i18n="barNote">تجربة صغيرة انبنت لهذه الصفحة، مو المنصة نفسها.</p>
-        </div>
-      </div>
-    </article>
   </section>
 
-  <!-- ABOUT: words light up as they are read -->
-  <section class="w about" id="about">
-    <p class="lead big" data-words data-i18n="aboutBody">شهادتي بتقنيات البصريات، وشغلي بالدعم التقني وتطوير الويب. تعلّمت من خدمة الزبائن أسمع المشكلة، ومن الدعم أشخّصها، ومن البرمجة أبني حلّها.</p>
-  </section>
-
-  <!-- SKILLS: three lights, one per kind of work. Where all three overlap you get white. -->
-  <section id="skills" class="skills w">
-    <div class="beams" aria-hidden="true">
-      <div class="beams-in"><i class="cr"></i><i class="cg"></i><i class="cb"></i></div>
-    </div>
-    <div class="skill-col">
-      <h2 class="conv" data-i18n="skillsTitle">ثلاث خبرات، وصورة وحدة</h2>
-      <section class="chan" data-ch="r">
-        <h3 data-i18n="chR">الناس</h3>
-        <dl>
-          <dt data-i18n="sk9aT">التواصل</dt><dd data-i18n="sk9a">تواصل فعّال، عمل ضمن فريق، تركيز على احتياج العميل</dd>
-          <dt data-i18n="sk6">التنسيق والتنظيم</dt><dd data-i18n="sk6v">تنسيق الاجتماعات التقنية وغير التقنية، دعم الفعاليات والورش، الجدولة والمتابعة، التواصل بين الفرق</dd>
-          <dt data-i18n="sk9bT">التنفيذ</dt><dd data-i18n="sk9b">إدارة الوقت، ترتيب الأولويات، تحمّل المسؤولية، العمل تحت الضغط</dd>
-          <dt data-i18n="sk9cT">التفكير</dt><dd data-i18n="sk9c">حل المشاكل، تفكير تحليلي، انتباه للتفاصيل، تكيّف، تعلّم سريع</dd>
-        </dl>
-      </section>
-      <section class="chan" data-ch="g">
-        <h3 data-i18n="chG">الأجهزة</h3>
-        <dl>
-          <dt data-i18n="sk0">الدعم التقني</dt><dd data-i18n="sk0v">تركيب الطابعات وحل مشاكلها، تشخيص أعطال الحاسوب، حل المشاكل التقنية للموظفين</dd>
-          <dt data-i18n="sk10">البرامج المكتبية</dt><dd data-i18n="sk10v">Microsoft Office: Word و Excel و PowerPoint</dd>
-        </dl>
-      </section>
-      <section class="chan" data-ch="b">
-        <h3 data-i18n="chB">الكود</h3>
-        <dl>
-          <dt data-i18n="sk1">تطوير الواجهات</dt><dd data-i18n="sk1v">React.js، Next.js، JavaScript (ES6+)، TypeScript، HTML5، CSS3، Tailwind CSS</dd>
-          <dt data-i18n="sk7">قواعد البيانات</dt><dd data-i18n="sk7v">SQL، PostgreSQL</dd>
-          <dt data-i18n="sk2">البنية وإدارة الحالة</dt><dd data-i18n="sk2v">بنية قائمة على المكوّنات، مكوّنات قابلة لإعادة الاستخدام، بنية واجهات قابلة للتوسّع، Zustand</dd>
-          <dt data-i18n="sk8">واجهة وتجربة المستخدم</dt><dd data-i18n="sk8v">تطوير واجهات المستخدم، مبادئ تجربة المستخدم، تحسين سهولة الاستخدام، تحويل التصميم إلى كود، اتساق الواجهات</dd>
-          <dt data-i18n="sk3">التصميم المتجاوب</dt><dd data-i18n="sk3v">تصميم متجاوب، منهج الجوال أولاً، توافق عبر المتصفحات، واجهات RTL عربية</dd>
-          <dt data-i18n="sk4">التطوير بمساعدة الذكاء الاصطناعي</dt><dd data-i18n="sk4v">هندسة الأوامر، البرمجة وتتبّع الأخطاء بمساعدة Claude و ChatGPT و Gemini</dd>
-          <dt data-i18n="sk5">الأدوات</dt><dd data-i18n="sk5v">Git، GitHub، تتبّع الأخطاء، تحسين الأداء، أدوات مطوّري المتصفح، النشر على Cloudflare و Vercel و Netlify</dd>
-        </dl>
-      </section>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE: each job fills the screen with its own channel -->
-  <section id="experience" class="jobs">
-    <h2 class="sr-only" data-i18n="expTitle">الخبرة</h2>
-    <article class="job" data-ch="b">
-      <div class="job-in">
-        <h3 data-i18n="e1Role">مطوّر Full Stack</h3>
-        <p class="where" data-i18n="e1Meta">منصة ولاء العملاء، عمل حر</p>
-        <div class="job-body">
-          <p data-i18n="e1Desc">صمّمت وبنيت الواجهة الأمامية كاملة لنظام إدارة ولاء لمتجر إكسسوارات، بـ Next.js و React و TypeScript.</p>
-          <ul>
-            <li data-i18n="e1F1">لوحات متجاوبة للعملاء والمكافآت والمشتريات والإشعارات والإعدادات، بـ Tailwind CSS</li>
-            <li data-i18n="e1F2">إدارة العملاء ونقاط الولاء بمكوّنات قابلة لإعادة الاستخدام و Zustand</li>
-            <li data-i18n="e1F3">استخدام Claude و ChatGPT و Gemini بالتخطيط والتنفيذ وتتبّع الأخطاء</li>
-          </ul>
+  <section id="projects">
+    <div class="wrap section">
+      <div class="grid loyalty-head">
+        <h2 class="c5" data-focus data-i18n="p1Title">منصة إدارة ولاء العملاء</h2>
+        <div class="c7" data-focus style="--i:1">
+          <p data-i18n="p1Body">كل عملية شراء تتحول لنقاط، وكل نقطة تقرّب الزبون من مكافأة. العملاء والمكافآت والمشتريات والإشعارات كلها تنتابع من لوحة وحدة.</p>
+          <p class="note" data-i18n="p1Kicker">عمل حر لمتجر إكسسوارات</p>
+          <p class="note"><span class="ltr">Next.js, React, TypeScript, Tailwind CSS, Zustand</span></p>
+          <div class="row"><a class="btn" href="https://honor-loyalty-platform.websiteiq.workers.dev/" target="_blank" rel="noopener" data-i18n="ctaOpen1">افتح المنصة</a></div>
         </div>
       </div>
-    </article>
-    <article class="job" data-ch="g">
-      <div class="job-in">
-        <h3 data-i18n="e2Role">دعم تقني</h3>
-        <p class="where" data-i18n="e2Meta">شركة درجة للتوظيف، 10 أشهر</p>
-        <div class="job-body">
-          <p data-i18n="e2Desc">أول واحد يتصلون بيه لما يوگف جهاز أو تعلّگ طابعة.</p>
-          <ul>
-            <li data-i18n="e2F1">شخّصت أعطال الأجهزة والبرامج للموظفين وحلّيتها</li>
-            <li data-i18n="e2F2">ركّبت طابعات المكتب وتابعت صيانتها حتى يقل التوقف</li>
-            <li data-i18n="e2F3">شاركت بتطوير ودعم نظام الـERP، النظام الأساسي للشركة</li>
-            <li data-i18n="e2F4">دعمت ورش التصميم الكرافيكي وتحديد المسار المهني: جهّزت الأجهزة وحلّيت المشاكل التقنية أثناء الجلسات</li>
-            <li data-i18n="e2F5">نسّقت اجتماعات الشركة، التقنية وغير التقنية، من الجدولة لحد المتابعة، وساعدت بالفعاليات وتحضير البرامج التدريبية</li>
-          </ul>
+      <div class="grid show" id="screens">
+        <div class="choices c4" role="group" aria-label="شاشات المنصة" data-i18n-aria="viewsAria">
+          <div><button type="button" data-pick="purchases" aria-pressed="true" data-i18n="v2">المشتريات</button><p data-i18n="v2b">كل فاتورة وكم نقطة أضافت للزبون.</p></div>
+          <div><button type="button" data-pick="rewards" aria-pressed="false" data-i18n="v3">المكافآت</button><p data-i18n="v3b">النقاط تتبدّل بهدايا وخصومات.</p></div>
+          <div><button type="button" data-pick="dashboard" aria-pressed="false" data-i18n="v1">لوحة التحكم</button><p data-i18n="v1b">المبيعات والنقاط والعملاء بنظرة وحدة.</p></div>
+        </div>
+        <div class="stage lit c8">
+          <img data-view="purchases" data-depth="0" src="img/loyalty/purchases-ar-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="صفحة المشتريات: جدول الفواتير والمبالغ والنقاط" data-i18n-alt="altPurch">
+          <img data-view="rewards" data-depth="1" src="img/loyalty/rewards-ar-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="صفحة المكافآت: هدايا وخصومات وعدد نقاط كل وحدة" data-i18n-alt="altRew">
+          <img data-view="dashboard" data-depth="2" src="img/loyalty/dashboard-ar-light.webp" width="1440" height="900" loading="lazy" decoding="async" alt="لوحة التحكم: إجمالي العملاء، مبيعات اليوم، النقاط، وأداء المبيعات" data-i18n-alt="altDash">
         </div>
       </div>
-    </article>
-    <article class="job" data-ch="r">
-      <div class="job-in">
-        <h3 data-i18n="e3Role">خدمة عملاء</h3>
-        <p class="where" data-i18n="e3Meta">متجر على إنستغرام</p>
-        <div class="job-body">
-          <p data-i18n="e3Desc">كل يوم برسائل إنستغرام: شكد سعره، موجود لو لا، وين وصل طلبي.</p>
-          <ul>
-            <li data-i18n="e3F1">جاوبت على أسئلة المنتجات والأسعار وحالة الطلبات</li>
-            <li data-i18n="e3F2">حلّيت مشاكل الزبائن بتواصل واضح ومتفهّم</li>
-          </ul>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <!-- CERTIFICATE, EDUCATION, LANGUAGES -->
-  <section id="certs" class="certs w">
-    <a class="cert-media" href="img/cisco-it-support.png" target="_blank" rel="noopener">
-      <img src="img/cisco-it-support.png" width="712" height="481" loading="lazy" decoding="async" data-i18n-alt="altCert" alt="شهادة إتمام كورس IT Customer Support Basics من أكاديمية سيسكو باسم عمر وميض">
-    </a>
-    <div class="cert-copy">
-      <h2 class="conv keep-ltr" dir="ltr">IT Customer Support Basics</h2>
-      <p class="where"><span dir="ltr">Cisco Networking Academy</span><span data-i18n="cert1Date">، تشرين الأول 2026</span></p>
-      <p data-i18n="cert1Body">كورس بأساسيات دعم المستخدمين: كيف تستلم المشكلة، تشخّصها خطوة بخطوة، وتبقى تتواصل بوضوح لحد ما تنحل.</p>
-    </div>
-    <dl class="edu">
-      <div><dt data-i18n="eduLabel">الدراسة</dt><dd><b data-i18n="eduValue">بكالوريوس تقنيات البصريات</b><span data-i18n="eduPlace">كلية التقنيات الصحية والطبية</span></dd></div>
-      <div><dt data-i18n="langName1">العربية</dt><dd><b data-i18n="langV1">لغة أم</b></dd></div>
-      <div><dt data-i18n="langName2">الإنجليزية</dt><dd><b data-i18n="langV2">B2</b><span data-i18n="langV2b">فوق المتوسط، كفاءة مهنية</span></dd></div>
-    </dl>
-  </section>
-
-  <!-- DAILY TOOLS -->
-  <section id="tools" class="kit w">
-    <h2 class="conv" data-i18n="toolsTitle">أفتحها كل يوم</h2>
-    <ul>
-      <li><a href="https://claude.ai" target="_blank" rel="noopener"><b dir="ltr">Claude</b><span data-i18n="whyClaude">للبرمجة وتتبّع الأخطاء، من أول فكرة لآخر تعديل.</span></a></li>
-      <li><a href="https://chatgpt.com" target="_blank" rel="noopener"><b dir="ltr">ChatGPT</b><span data-i18n="whyChatgpt">للتخطيط والأسئلة السريعة قبل ما أبدي أكتب.</span></a></li>
-      <li><a href="https://github.com" target="_blank" rel="noopener"><b dir="ltr">GitHub</b><span data-i18n="whyGithub">الكود هنا، وهذا الموقع نفسه منشور منه.</span></a></li>
-      <li><a href="https://www.cloudflare.com" target="_blank" rel="noopener"><b dir="ltr">Cloudflare</b><span data-i18n="whyCloudflare">يستضيف النظامين المنشورين فوق.</span></a></li>
-      <li><a href="https://vercel.com" target="_blank" rel="noopener"><b dir="ltr">Vercel</b><span data-i18n="whyVercel">لنشر المواقع الصغيرة بسرعة.</span></a></li>
-      <li><a href="https://obsidian.md" target="_blank" rel="noopener"><b dir="ltr">Obsidian</b><span data-i18n="whyObsidian">دفتر كل مشروع: القرارات، المشاكل، وشلون انحلّت.</span></a></li>
-    </ul>
-  </section>
-
-  <!-- CONTACT: the pixels come back together as a greeting -->
-  <section id="contact" class="contact">
-    <p class="px px-hello" data-pixels="hello"><span data-i18n="pixelHello">أهلاً</span></p>
-    <div class="w contact-in">
-      <div>
-        <h2 class="conv" data-i18n="contactTitle">عندك عطل لو فكرة؟ راسلني.</h2>
-        <p data-i18n="contactSub">سواء تحتاج أحد يرجّع أجهزة المكتب تشتغل، لو مطوّر ينضم لفريقك ويبني واجهة نظامك.</p>
-        <p class="acts"><a class="btn" href="Omar_Wameed_Resume.pdf" download data-magnet><span data-i18n="ctaCv">نزّل السيرة الذاتية</span></a></p>
-      </div>
-      <ul class="ways">
-        <li>
-          <a href="mailto:omar.wamed.2003@gmail.com"><span data-i18n="cEmail">البريد</span><b dir="ltr">omar.wamed.2003@gmail.com</b></a>
-          <button type="button" class="copy" data-copy="omar.wamed.2003@gmail.com" data-i18n-aria="copyMail" aria-label="نسخ البريد"><span data-i18n="copyIdle">نسخ</span></button>
-        </li>
-        <li>
-          <a href="https://wa.me/9647728405217" target="_blank" rel="noopener"><span data-i18n="cPhone">واتساب</span><b dir="ltr">+964 772 840 5217</b></a>
-          <button type="button" class="copy" data-copy="+9647728405217" data-i18n-aria="copyTel" aria-label="نسخ الرقم"><span data-i18n="copyIdle">نسخ</span></button>
-        </li>
-        <li><a href="https://www.linkedin.com/in/omar-wameedh-7b485b299" target="_blank" rel="noopener"><span>LinkedIn</span><b dir="ltr">omar-wameedh</b></a></li>
-        <li><a href="https://github.com/omarwameed" target="_blank" rel="noopener"><span>GitHub</span><b dir="ltr">omarwameed</b></a></li>
+      <ul class="points">
+        <li data-i18n="p1F1">عربي وإنجليزي كامل، واتجاه RTL مضبوط</li>
+        <li data-i18n="p1F2">مخططات تبيّن أداء المبيعات بنظرة وحدة</li>
+        <li data-i18n="p1F3">تنبّهك بالزبائن القريبين من المستوى الأعلى</li>
+        <li data-i18n="p1F4">تلبس هوية أي متجر بدون ما تنبني من جديد</li>
       </ul>
     </div>
-    <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+
+    <article class="barcode" id="barcode">
+      <div class="scan"><svg class="bars" preserveAspectRatio="none" aria-hidden="true"></svg><i></i></div>
+      <div class="wrap grid">
+        <div class="c6 stack">
+          <h2 data-i18n="p3Title">منصة SaaS لتوليد الباركود</h2>
+          <p class="soft" data-i18n="p3Body">منصة ويب تولّد الباركود بشكل ديناميكي، بواجهة نظيفة ومتجاوبة.</p>
+          <p class="note"><span class="ltr">React, JavaScript, HTML5, CSS3</span></p>
+        </div>
+        <div class="field c6">
+          <label for="barInput" data-i18n="barLabel">اكتب أي شي بالإنجليزي أو أرقام، ويصير باركود Code 128</label>
+          <input id="barInput" class="ltr" type="text" maxlength="24" value="OMAR WAMEED" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="barNote">
+          <p id="barNote" class="note" aria-live="polite" data-i18n="barNote">تجربة صغيرة انبنت لهذه الصفحة، مو المنصة نفسها.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="wrap section about" id="about">
+    <p data-focus data-i18n="about1">شهادتي بتقنيات البصريات، وشغلي بالدعم التقني وتطوير الويب.</p>
+    <p data-focus data-i18n="about2">تعلّمت من خدمة الزبائن أسمع المشكلة، ومن الدعم أشخّصها، ومن البرمجة أبني حلّها.</p>
+  </section>
+
+  <section id="skills">
+    <div class="wrap section">
+      <h2 data-focus data-i18n="navSkills">المهارات</h2>
+      <article class="group grid">
+        <h3 class="c4" data-i18n="chB">الكود</h3>
+        <dl class="facts c8">
+          <div><dt data-i18n="sk1">تطوير الواجهات</dt><dd data-i18n="sk1v">React.js، Next.js، JavaScript (ES6+)، TypeScript، HTML5، CSS3، Tailwind CSS</dd></div>
+          <div><dt data-i18n="sk7">قواعد البيانات</dt><dd data-i18n="sk7v">SQL، PostgreSQL</dd></div>
+          <div><dt data-i18n="sk2">البنية وإدارة الحالة</dt><dd data-i18n="sk2v">بنية قائمة على المكوّنات، مكوّنات قابلة لإعادة الاستخدام، بنية واجهات قابلة للتوسّع، Zustand</dd></div>
+          <div><dt data-i18n="sk8">واجهة وتجربة المستخدم</dt><dd data-i18n="sk8v">تطوير واجهات المستخدم، مبادئ تجربة المستخدم، تحسين سهولة الاستخدام، تحويل التصميم إلى كود، اتساق الواجهات</dd></div>
+          <div><dt data-i18n="sk3">التصميم المتجاوب</dt><dd data-i18n="sk3v">تصميم متجاوب، منهج الجوال أولاً، توافق عبر المتصفحات، واجهات RTL عربية</dd></div>
+          <div><dt data-i18n="sk4">التطوير بمساعدة الذكاء الاصطناعي</dt><dd data-i18n="sk4v">هندسة الأوامر، البرمجة وتتبّع الأخطاء بمساعدة Claude و ChatGPT و Gemini</dd></div>
+          <div><dt data-i18n="sk5">الأدوات</dt><dd data-i18n="sk5v">Git، GitHub، تتبّع الأخطاء، تحسين الأداء، أدوات مطوّري المتصفح، النشر على Cloudflare و Vercel و Netlify</dd></div>
+        </dl>
+      </article>
+      <article class="group grid">
+        <h3 class="c4" data-i18n="chG">الأجهزة</h3>
+        <dl class="facts c8">
+          <div><dt data-i18n="sk0">الدعم التقني</dt><dd data-i18n="sk0v">تركيب الطابعات وحل مشاكلها، تشخيص أعطال الحاسوب، حل المشاكل التقنية للموظفين</dd></div>
+          <div><dt data-i18n="sk10">البرامج المكتبية</dt><dd data-i18n="sk10v">Microsoft Office: Word و Excel و PowerPoint</dd></div>
+        </dl>
+      </article>
+      <article class="group grid">
+        <h3 class="c4" data-i18n="chR">الناس</h3>
+        <dl class="facts c8">
+          <div><dt data-i18n="sk9aT">التواصل</dt><dd data-i18n="sk9a">تواصل فعّال، عمل ضمن فريق، تركيز على احتياج العميل</dd></div>
+          <div><dt data-i18n="sk6">التنسيق والتنظيم</dt><dd data-i18n="sk6v">تنسيق الاجتماعات التقنية وغير التقنية، دعم الفعاليات والورش، الجدولة والمتابعة، التواصل بين الفرق</dd></div>
+          <div><dt data-i18n="sk9bT">التنفيذ</dt><dd data-i18n="sk9b">إدارة الوقت، ترتيب الأولويات، تحمّل المسؤولية، العمل تحت الضغط</dd></div>
+          <div><dt data-i18n="sk9cT">التفكير</dt><dd data-i18n="sk9c">حل المشاكل، تفكير تحليلي، انتباه للتفاصيل، تكيّف، تعلّم سريع</dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="wrap grid kit">
+      <h2 class="c4" data-focus data-i18n="toolsTitle">أدوات أفتحها كل يوم</h2>
+      <ul class="c8">
+          <li><a href="https://claude.ai" target="_blank" rel="noopener"><b>Claude</b><span data-i18n="whyClaude">للبرمجة وتتبّع الأخطاء، من أول فكرة لآخر تعديل.</span></a></li>
+          <li><a href="https://chatgpt.com" target="_blank" rel="noopener"><b>ChatGPT</b><span data-i18n="whyChatgpt">للتخطيط والأسئلة السريعة قبل ما أبدي أكتب.</span></a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener"><b>GitHub</b><span data-i18n="whyGithub">الكود هنا، وهذا الموقع نفسه منشور منه.</span></a></li>
+          <li><a href="https://www.cloudflare.com" target="_blank" rel="noopener"><b>Cloudflare</b><span data-i18n="whyCloudflare">يستضيف منصة الولاء المنشورة فوق.</span></a></li>
+          <li><a href="https://vercel.com" target="_blank" rel="noopener"><b>Vercel</b><span data-i18n="whyVercel">لنشر المواقع الصغيرة بسرعة.</span></a></li>
+          <li><a href="https://obsidian.md" target="_blank" rel="noopener"><b>Obsidian</b><span data-i18n="whyObsidian">دفتر كل مشروع: القرارات، المشاكل، وشلون انحلّت.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap section">
+      <h2 data-focus data-i18n="navExperience">الخبرة</h2>
+      <div class="jobs" id="jobs">
+        <article class="job">
+          <h3><button type="button" aria-expanded="true" aria-controls="job1" data-i18n="e1Role">مطوّر Full Stack</button></h3>
+          <div class="job-body" id="job1">
+            <p class="where" data-i18n="e1Meta">منصة ولاء العملاء، عمل حر</p>
+            <p class="say" data-i18n="e1Desc">صمّمت وبنيت الواجهة الأمامية كاملة لنظام إدارة ولاء لمتجر إكسسوارات، بـ Next.js و React و TypeScript.</p>
+            <ul>
+              <li data-i18n="e1F1">لوحات متجاوبة للعملاء والمكافآت والمشتريات والإشعارات والإعدادات، بـ Tailwind CSS</li>
+              <li data-i18n="e1F2">إدارة العملاء ونقاط الولاء بمكوّنات قابلة لإعادة الاستخدام و Zustand</li>
+              <li data-i18n="e1F3">استخدام Claude و ChatGPT و Gemini بالتخطيط والتنفيذ وتتبّع الأخطاء</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <h3><button type="button" aria-expanded="true" aria-controls="job2" data-i18n="e2Role">دعم تقني</button></h3>
+          <div class="job-body" id="job2">
+            <p class="where" data-i18n="e2Meta">شركة درجة للتوظيف، 10 أشهر</p>
+            <p class="say" data-i18n="e2Desc">أول واحد يتصلون بيه لما يوگف جهاز أو تعلّگ طابعة.</p>
+            <ul>
+              <li data-i18n="e2F1">شخّصت أعطال الأجهزة والبرامج للموظفين وحلّيتها</li>
+              <li data-i18n="e2F2">ركّبت طابعات المكتب وتابعت صيانتها حتى يقل التوقف</li>
+              <li data-i18n="e2F3">شاركت بتطوير ودعم نظام الـERP، النظام الأساسي للشركة</li>
+              <li data-i18n="e2F4">دعمت ورش التصميم الكرافيكي وتحديد المسار المهني: جهّزت الأجهزة وحلّيت المشاكل التقنية أثناء الجلسات</li>
+              <li data-i18n="e2F5">نسّقت اجتماعات الشركة، التقنية وغير التقنية، من الجدولة لحد المتابعة، وساعدت بالفعاليات وتحضير البرامج التدريبية</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <h3><button type="button" aria-expanded="true" aria-controls="job3" data-i18n="e3Role">خدمة عملاء</button></h3>
+          <div class="job-body" id="job3">
+            <p class="where" data-i18n="e3Meta">متجر على إنستغرام</p>
+            <p class="say" data-i18n="e3Desc">كل يوم برسائل إنستغرام: شكد سعره، موجود لو لا، وين وصل طلبي.</p>
+            <ul>
+              <li data-i18n="e3F1">جاوبت على أسئلة المنتجات والأسعار وحالة الطلبات</li>
+              <li data-i18n="e3F2">حلّيت مشاكل الزبائن بتواصل واضح ومتفهّم</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="certs">
+    <div class="wrap section">
+      <div class="grid cert">
+        <a class="sheet c6" href="img/cisco-it-support.png" target="_blank" rel="noopener"><span><img src="img/cisco-it-support.png" width="712" height="481" loading="lazy" decoding="async" alt="شهادة إتمام كورس IT Customer Support Basics من أكاديمية سيسكو باسم عمر وميض" data-i18n-alt="altCert"></span></a>
+        <div class="c6 stack">
+          <h2 data-focus><span class="ltr">IT Customer Support Basics</span></h2>
+          <p class="where" data-i18n="certMeta">أكاديمية سيسكو (Cisco Networking Academy)، تشرين الأول 2026</p>
+          <p class="soft" data-i18n="cert1Body">كورس بأساسيات دعم المستخدمين: كيف تستلم المشكلة، تشخّصها خطوة بخطوة، وتبقى تتواصل بوضوح لحد ما تنحل.</p>
+        </div>
+      </div>
+      <dl class="facts about-facts">
+        <div><dt data-i18n="eduValue">بكالوريوس تقنيات البصريات</dt><dd data-i18n="eduPlace">كلية التقنيات الصحية والطبية</dd></div>
+        <div><dt data-i18n="langName1">العربية</dt><dd data-i18n="langV1">لغة أم</dd></div>
+        <div><dt data-i18n="langName2">الإنجليزية</dt><dd data-i18n="langV2">B2، فوق المتوسط، كفاءة مهنية</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap section contact">
+      <h2 data-focus data-i18n="contactTitle">عندك عطل لو فكرة؟ راسلني.</h2>
+      <p class="soft" data-focus style="--i:1;margin-top:var(--s3)" data-i18n="contactSub">سواء تحتاج أحد يرجّع أجهزة المكتب تشتغل، لو مطوّر ينضم لفريقك ويبني واجهة نظامك.</p>
+      <div class="mail">
+        <a class="ltr" href="mailto:omar.wamed.2003@gmail.com" data-text="omar.wamed.2003@gmail.com"><b>omar.wamed.2003@gmail.com</b></a>
+        <button class="tool" type="button" data-copy="omar.wamed.2003@gmail.com" aria-describedby="copyMail" data-i18n="copyIdle">نسخ</button>
+        <span class="sr-only" id="copyMail" data-i18n="copyMail">نسخ البريد</span>
+      </div>
+      <div class="ways">
+        <div><span data-i18n="cPhone">واتساب</span><div class="row"><a class="link ltr" href="https://wa.me/9647728405217" target="_blank" rel="noopener">+964 772 840 5217</a><button class="tool" type="button" data-copy="+9647728405217" aria-describedby="copyTel" data-i18n="copyIdle">نسخ</button><span class="sr-only" id="copyTel" data-i18n="copyTel">نسخ الرقم</span></div></div>
+        <div><span>LinkedIn</span><a class="link ltr" href="https://www.linkedin.com/in/omar-wameedh-7b485b299" target="_blank" rel="noopener">omar-wameedh</a></div>
+        <div><span>GitHub</span><a class="link ltr" href="https://github.com/omarwameed" target="_blank" rel="noopener">omarwameed</a></div>
+        <a class="btn" href="Omar_Wameed_Resume.pdf" download data-i18n="getCv">نزّل السيرة</a>
+      </div>
+      <p class="sr-only" id="copyStatus" aria-live="polite"></p>
+    </div>
   </section>
 </main>
 
-<footer class="foot w"><span data-i18n="footName">عمر وميض، دعم تقني ومطوّر Full Stack</span><span data-i18n="footPlace">بغداد، العراق</span></footer>
+<footer class="wrap"><div class="foot"><span data-i18n="footName">عمر وميض، دعم تقني ومطوّر Full Stack</span><span data-i18n="footPlace">بغداد، العراق</span></div></footer>
 
-<!-- Certificate viewer: closes with the button, Esc, or a click outside -->
-<dialog class="lightbox" id="lightbox" aria-label="عرض الشهادة" data-i18n-aria="lbAria">
-  <button type="button" class="btn" id="lbClose"><span data-i18n="lbClose">إغلاق</span></button>
-  <img id="lbImg" src="data:," alt="">
+<dialog class="viewer" id="viewer" aria-label="عرض الشهادة" data-i18n-aria="lbAria">
+  <button class="tool" type="button" data-i18n="lbClose">إغلاق</button>
+  <img src="data:," alt="">
 </dialog>
 
-<script type="module" src="js/main.js?v=2026-12-26b"></script>
+<div class="dock">
+  <nav class="scale" aria-label="التنقل الرئيسي" data-i18n-aria="navMain">
+    <a href="#top" data-i18n="navTop">البداية</a>
+    <a href="#projects" data-i18n="navProjects">المشاريع</a>
+    <a href="#skills" data-i18n="navSkills">المهارات</a>
+    <a href="#experience" data-i18n="navExperience">الخبرة</a>
+    <a href="#certs" data-i18n="navCerts">الشهادة</a>
+    <a href="#contact" data-i18n="navContact">التواصل</a>
+    <i></i>
+  </nav>
+  <div class="dock-tools">
+    <button class="tool" type="button" data-lang lang="en">English</button>
+    <button class="tool" type="button" data-theme-toggle aria-label="التبديل للوضع الفاتح"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor"/></svg></button>
+  </div>
+</div>
+
+<script type="module" src="js/site.js"></script>
 </body>
 </html>

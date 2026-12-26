@@ -1,0 +1,45 @@
+/* Page defaults and layout. Everything here reads from tokens.css. */
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); overflow-x: clip; scroll-behavior: smooth; scroll-padding-bottom: 130px; scrollbar-color: var(--control) var(--bg); -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: var(--w-text) var(--t-text)/var(--lh-text) var(--body); overflow-x: clip; }
+h1, h2 { font: 400 var(--t-title)/var(--lh-display) var(--display); word-spacing: .12em; text-wrap: balance; }
+h1 { font-size: var(--t-name); }
+h3 { font: var(--w-strong) var(--t-sub)/1.6 var(--body); text-wrap: balance; }
+p { max-width: var(--measure); text-wrap: pretty; }
+strong, b { font-weight: var(--w-strong); }
+a { color: inherit; }
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+
+.soft { color: var(--text-2); }
+.note { color: var(--text-2); font-size: var(--t-note); }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* layout */
+.wrap { width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: var(--edge); }
+.section { padding-block: var(--s8); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s6) var(--gap); }
+.grid > * { grid-column: 1 / -1; }
+.stack > * + * { margin-top: var(--space, var(--s3)); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+@media (min-width: 900px) {
+  .c4 { grid-column: span 4 !important; } .c5 { grid-column: span 5 !important; }
+  .c6 { grid-column: span 6 !important; } .c7 { grid-column: span 7 !important; }
+  .c8 { grid-column: span 8 !important; }
+}
+
+/* The one entrance: blurred, then clear. focus.js adds .is-clear once, on arrival.
+   Without JavaScript nothing is ever hidden. */
+.js [data-focus] { filter: blur(var(--haze)); opacity: .2; }
+.js [data-focus].is-clear { filter: none; opacity: 1; transition: filter var(--clear) var(--ease), opacity var(--clear) var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-focus] { filter: none; opacity: 1; }
+}

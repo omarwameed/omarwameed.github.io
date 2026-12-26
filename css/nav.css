@@ -1,0 +1,36 @@
+/* Navigation reads like the focus scale on a camera lens: every section keeps its
+   name, and one mark travels along the ticks as the page moves. */
+
+.dock { position: fixed; z-index: var(--z-nav); inset: auto 0 0; display: flex; align-items: end; gap: var(--s5); padding: 56px var(--edge) 16px; background: linear-gradient(to top, var(--bg) 56%, transparent); pointer-events: none; }
+.dock > * { pointer-events: auto; }
+.scale { position: relative; flex: 1; display: flex; justify-content: space-between; padding-bottom: 18px; }
+.scale::after { content: ""; position: absolute; inset: auto 0 0; height: 7px; pointer-events: none; background: repeating-linear-gradient(to right, var(--control) 0 1px, transparent 1px calc((100% - 1px) / 60)); }
+.scale a { display: grid; place-items: center; min-height: var(--tap); padding-inline: 2px; color: var(--text-2); text-decoration: none; transition: color var(--quick); }
+.scale a:hover, .scale a[aria-current] { color: var(--text); }
+.scale i { position: absolute; z-index: 1; left: 0; bottom: 0; width: 2px; height: 18px; margin-left: -1px; background: var(--accent); pointer-events: none; transition: opacity var(--move); }
+.dock-tools { display: flex; margin-inline-end: calc(var(--s2) * -1); }
+
+.topbar { display: none; }
+
+@media (max-width: 899px) {
+  .dock { padding: 34px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .scale { padding-bottom: 14px; }
+  .scale a { font-size: clamp(.78rem, 3.6vw, 1rem); }
+  .scale a[href="#top"], .dock .dock-tools { display: none; }
+  .scale i { height: 14px; }
+  .topbar { position: fixed; z-index: var(--z-nav); inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 6px var(--edge) 22px; background: linear-gradient(to bottom, var(--bg) 58%, transparent); pointer-events: none; }
+  .topbar > * { pointer-events: auto; }
+  .topbar a { min-height: var(--tap); display: grid; place-items: center; text-decoration: none; font-weight: var(--w-strong); }
+}
+
+.skip { position: fixed; z-index: var(--z-over); top: 12px; inset-inline-start: 12px; padding: 10px 20px; background: var(--accent); color: var(--on-accent); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* Theme change: a soft circle of light opens from the button. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* Language change: the page loses focus, changes, and clears again. */
+/* (one sheet of blur the size of the screen, so the length of the page does not matter) */
+body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-over); pointer-events: none; visibility: hidden; backdrop-filter: blur(0); transition: backdrop-filter .26s ease, visibility 0s .26s; }
+.is-swapping body::after { visibility: visible; backdrop-filter: blur(14px); transition: backdrop-filter .2s ease; }
+/* A saved English choice waits for its text instead of flashing Arabic. */
+.lang-wait body { visibility: hidden; }

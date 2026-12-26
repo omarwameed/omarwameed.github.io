@@ -1,0 +1,61 @@
+/* Loyalty platform: three real screens standing one behind another.
+   The chosen one comes forward into focus, the others step back. */
+.loyalty-head { align-items: end; }
+.loyalty-head .row { margin-top: var(--s4); }
+.loyalty-head p:first-child { margin-bottom: var(--s3); }
+.show { align-items: center; margin-top: var(--s7); }
+.show .choices { gap: var(--s4); }
+.show .choices p { color: var(--text-2); max-width: 26ch; }
+
+.stage { --d: -1; position: relative; aspect-ratio: 16 / 10; }
+[dir="ltr"] .stage { --d: 1; }
+.stage img { position: absolute; inset: 0; height: 100%; object-fit: cover; transition: transform var(--clear) var(--ease), filter var(--clear) var(--ease), opacity var(--clear) var(--ease); }
+.stage [data-depth="0"] { z-index: 3; }
+.stage [data-depth="1"] { z-index: 2; transform: translate(calc(var(--d) * 14%), -8%) scale(.88); filter: blur(5px) brightness(.62); }
+.stage [data-depth="2"] { z-index: 1; transform: translate(calc(var(--d) * 27%), -15%) scale(.77); filter: blur(9px) brightness(.42); }
+[data-theme="light"] .stage [data-depth="1"] { filter: blur(5px) brightness(.93); }
+[data-theme="light"] .stage [data-depth="2"] { filter: blur(9px) brightness(.86); }
+
+/* The screens start as one stack and draw apart as they scroll into place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage { view-timeline: --stage; }
+    .stage img { animation: apart linear both; animation-timeline: --stage; animation-range: entry 30% cover 48%; }
+    .stage [data-depth="0"] { --from: 0 7%; }
+    .stage [data-depth="1"] { --from: calc(var(--d) * -13%) 14%; }
+    .stage [data-depth="2"] { --from: calc(var(--d) * -25%) 20%; }
+  }
+}
+@keyframes apart { from { translate: var(--from); } }
+.stage { touch-action: pan-y; }
+.stage img:not([data-depth="0"]) { cursor: pointer; }
+
+.points { display: grid; gap: var(--s4) var(--gap); margin-top: var(--s7); }
+.points li { padding-top: var(--s3); border-top: 1px solid var(--line); max-width: 40ch; }
+@media (min-width: 600px) { .points { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1200px) { .points { grid-template-columns: repeat(4, 1fr); } }
+
+@media (max-width: 899px) {
+  .stage { order: -1; aspect-ratio: 1; margin-top: var(--s5); }
+  /* a phone shows the working part of the screen, large enough to read */
+  .stage img { object-position: 22% 0; }
+  [dir="ltr"] .stage img { object-position: 78% 0; }
+  .stage [data-depth="1"] { transform: translate(calc(var(--d) * 4%), -6%) scale(.92); }
+  .stage [data-depth="2"] { transform: translate(calc(var(--d) * 8%), -11%) scale(.84); }
+}
+
+/* Barcode: a sheet of paper across the page, always dark bars on a light ground so it scans. */
+.barcode { --paper: #ECE6DB; --ink: #1B1E23; --ink-2: #57564F; background: var(--paper); color: var(--ink); }
+[data-theme="light"] .barcode { --paper: #FBF9F4; }
+.bars { width: 100%; height: clamp(190px, 40vh, 430px); fill: var(--ink); shape-rendering: crispEdges; }
+/* On arrival a scanner beam crosses once and the bars appear behind it. */
+.scan { position: relative; overflow: hidden; }
+.scan i { position: absolute; inset-block: 0; left: 0; width: 3px; background: #A8641A; opacity: 0; pointer-events: none; }
+.scan.wait .bars { clip-path: inset(0 100% 0 0); }
+.barcode .wrap { padding-block: var(--s6) var(--s7); align-items: end; }
+.barcode .soft, .barcode .note { color: var(--ink-2); }
+.barcode input { background: transparent; border-color: var(--ink-2); }
+.barcode input:is(:hover, :focus) { border-color: var(--ink); }
+.barcode :focus-visible { outline-color: var(--ink); }
+.barcode [aria-invalid="true"], .barcode [aria-invalid="true"]:is(:hover, :focus) { border-color: #9A3322; }
+.barcode .field [aria-invalid="true"] ~ .note { color: #9A3322; }

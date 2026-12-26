@@ -1,0 +1,47 @@
+/* Small parts shared by every section. */
+
+/* main action: one per view */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: var(--s1) var(--s5); background: var(--accent); color: var(--on-accent); font-weight: var(--w-strong); text-decoration: none; border-radius: var(--radius); transition: background-color var(--quick), transform var(--quick) var(--ease); }
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: scale(.98); }
+
+/* second action, and links inside text */
+.link { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: underline; text-decoration-color: var(--control); text-decoration-thickness: 1px; text-underline-offset: .45em; transition: text-decoration-color var(--quick); }
+.link:hover { text-decoration-color: var(--accent); }
+
+/* quiet tool: theme, language, copy, close */
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); min-width: var(--tap); min-height: var(--tap); padding-inline: var(--s2); border-radius: var(--radius); transition: background-color var(--quick); }
+.tool:hover { background: var(--bg-2); }
+.tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tool.is-done { color: var(--accent); }
+.tool.is-bad { color: var(--alert); }
+
+/* choose one of a few: the chosen one is clear, the rest step back */
+.choices { display: grid; justify-items: start; }
+.choices button { min-height: var(--tap); padding-block: var(--s1); text-align: start; font: 400 var(--t-title)/var(--lh-display) var(--display); word-spacing: .12em; color: var(--text-2); filter: blur(.7px); transition: filter var(--move) var(--ease), color var(--move) var(--ease); }
+.choices button:is(:hover, :focus-visible, [aria-pressed="true"]) { filter: none; }
+.choices [aria-pressed="true"] { color: var(--text); }
+
+/* text field */
+.field { display: grid; gap: var(--s1); }
+.field input { width: 100%; min-height: 54px; padding-inline: var(--s3); background: var(--bg-2); border: 1px solid var(--control); border-radius: var(--radius); font-size: var(--t-sub); transition: border-color var(--quick); }
+.field input:hover, .field input:focus { border-color: var(--accent); }
+.field [aria-invalid="true"] { border-color: var(--alert); }
+.field [aria-invalid="true"] ~ .note { color: var(--alert); }
+
+/* slider */
+.range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: var(--tap); background: linear-gradient(var(--control), var(--control)) center / 100% 1px no-repeat; cursor: grab; }
+.range:active { cursor: grabbing; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--accent); transition: transform var(--quick) var(--ease); }
+.range::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--accent); }
+.range:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+/* a picture standing in the lamp light */
+.lit { position: relative; isolation: isolate; }
+.lit::before { content: ""; position: absolute; z-index: -1; inset: -22% -14%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lamp) var(--lamp-strength), transparent), transparent); pointer-events: none; }
+.lit img { width: 100%; border-radius: var(--radius); box-shadow: 0 30px 60px -20px var(--shade); }
+
+/* facts in pairs: label, value */
+.facts { display: grid; gap: var(--s4); }
+.facts dt { font-weight: var(--w-strong); }
+.facts dd { color: var(--text-2); max-width: var(--measure); }

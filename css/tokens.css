@@ -1,0 +1,85 @@
+/* Design tokens: the only place a colour, size, space or duration is written down.
+   Direction: from blurred to clear. One warm light on charcoal. */
+
+@font-face { font-family: "Reem Kufi"; src: url(../fonts/ReemKufi-arabic.woff2) format("woff2"); font-weight: 400 700; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Reem Kufi"; src: url(../fonts/ReemKufi-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2012-204E, U+2050-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Readex Pro"; src: url(../fonts/ReadexPro-arabic.woff2) format("woff2"); font-weight: 200 600; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Readex Pro"; src: url(../fonts/ReadexPro-latin.woff2) format("woff2"); font-weight: 200 600; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2012-204E, U+2050-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  color-scheme: dark;
+
+  /* colour: each name is a job, not a hue */
+  --bg: #1B1E23;          /* page */
+  --bg-2: #262A31;        /* raised surface */
+  --text: #ECE6DB;        /* main text */
+  --text-2: #ABA79E;      /* supporting text */
+  --accent: #D9A766;      /* main action and current place, nothing else */
+  --accent-hover: #E8BE86;
+  --on-accent: #1B1E23;   /* text on accent */
+  --line: #3B4048;        /* separators */
+  --control: #7D7F80;     /* edges of things you can operate */
+  --alert: #EE9C88;       /* errors only */
+  --lamp: #D9A766;        /* the light source, same in both themes */
+  --lamp-strength: 25%;
+  --shade: rgb(0 0 0 / .45);
+
+  /* type: two families, five sizes */
+  --display: "Reem Kufi", Tahoma, sans-serif;
+  --body: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --t-name: clamp(3.25rem, 1.9rem + 5.1vw, 6.5rem);   /* 52 to 104 */
+  --t-title: clamp(2rem, 1.55rem + 1.8vw, 3.375rem);  /* 32 to 54 */
+  --t-sub: clamp(1.1875rem, 1.1rem + .4vw, 1.5rem);   /* 19 to 24 */
+  --t-text: 1.0625rem;                                /* 17 */
+  --t-note: .9375rem;                                 /* 15 */
+  --w-text: 300;
+  --w-strong: 500;
+  --lh-display: 1.3;
+  --lh-text: 1.9;
+  --measure: 60ch;
+
+  /* space: use these steps only */
+  --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2.25rem; --s6: 3.5rem;
+  --s7: clamp(3.5rem, 2.4rem + 4.4vw, 6.5rem);        /* between blocks */
+  --s8: clamp(5.5rem, 3.4rem + 8.4vw, 11rem);         /* between sections */
+  --edge: clamp(1.375rem, 6.5vw, 7.5rem);             /* page side margin */
+  --gap: clamp(1.25rem, 2.4vw, 2.5rem);               /* between columns */
+
+  --radius: 3px;
+  --tap: 44px;            /* smallest touch target */
+
+  /* motion: one gesture (coming into focus) and one quick response */
+  --quick: .18s;          /* answers a hover or a press */
+  --move: .5s;            /* something changes place */
+  --clear: .9s;           /* something comes into focus */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --haze: 14px;           /* how blurred things start */
+
+  --z-nav: 20; --z-over: 40;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #EFEAE1; --bg-2: #E2DBCF;
+  --text: #24272C; --text-2: #5A5B5D;
+  --accent: #85561C; --accent-hover: #6B4413; --on-accent: #EFEAE1;
+  --line: #C8C0B2; --control: #7F786C; --alert: #9A3322;
+  --lamp-strength: 38%;
+  --shade: rgb(74 58 34 / .26);
+}
+
+/* Latin text sits lower and tighter than Arabic */
+[lang="en"] { --lh-display: 1.14; --lh-text: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --quick: .01ms; --move: .01ms; --clear: .01ms; --haze: 0px; }
+}
+
+/* Breakpoints (media queries cannot read variables, so these are the agreed numbers):
+   600px  phone to tablet
+   900px  one column to two, bottom navigation to inline
+   1200px full composition */

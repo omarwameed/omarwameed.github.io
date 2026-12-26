@@ -1,0 +1,52 @@
+/* About: one calm passage, each sentence clears as it is reached. */
+.about p { font: 400 var(--t-title)/1.55 var(--display); word-spacing: .12em; max-width: 25em; }
+[lang="en"] .about p { line-height: 1.32; }
+.about p + p { margin-top: var(--s4); }
+
+/* Skills: three groups down the page. The group being read has its name in focus. */
+.group { border-top: 1px solid var(--line); padding-block: var(--s6); }
+.group:first-of-type { margin-top: var(--s6); }
+.group h3 { font: 400 var(--t-title)/var(--lh-display) var(--display); transition: filter var(--move) var(--ease), color var(--move) var(--ease); }
+.js .group:not(.is-near) h3 { filter: blur(.7px); color: var(--text-2); }
+.group .facts { gap: var(--s4) var(--gap); }
+.group dd { margin-top: 2px; }
+@media (min-width: 900px) {
+  .group h3 { position: sticky; top: 18vh; align-self: start; }
+  .group .facts { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Daily tools */
+.kit h2 { max-width: 12ch; }
+.kit ul { display: grid; gap: var(--s4) var(--gap); }
+@media (min-width: 600px) { .kit ul { grid-template-columns: repeat(2, 1fr); } }
+.kit a { display: block; text-decoration: none; min-height: var(--tap); }
+.kit b { display: inline-block; text-decoration: underline; text-decoration-color: var(--control); text-decoration-thickness: 1px; text-underline-offset: .4em; transition: text-decoration-color var(--quick); }
+.kit a:hover b { text-decoration-color: var(--accent); }
+.kit span { display: block; color: var(--text-2); }
+
+/* Experience: every role in view, one opened at a time. */
+.jobs { margin-top: var(--s6); }
+.job h3 { font: inherit; }
+.job h3 button { width: 100%; min-height: var(--tap); padding-block: var(--s3); text-align: start; font: 400 var(--t-title)/var(--lh-display) var(--display); word-spacing: .12em; color: var(--text-2); transition: filter var(--move) var(--ease), color var(--move) var(--ease); }
+.js .job h3 button { filter: blur(.7px); }
+.job h3 button:is(:hover, :focus-visible, [aria-expanded="true"]) { filter: none !important; }
+.job h3 [aria-expanded="true"] { color: var(--text); }
+.job-body .where { color: var(--accent); }
+.job-body .say { font-size: var(--t-sub); line-height: 1.7; margin-block: var(--s2) var(--s4); }
+.job-body ul { display: grid; gap: var(--s3); }
+.job-body li { color: var(--text-2); max-width: var(--measure); padding-inline-start: var(--s4); position: relative; }
+.job-body li::before { content: ""; position: absolute; inset-inline-start: 0; top: .95em; width: 10px; height: 1px; background: var(--control); }
+
+@media (min-width: 900px) {
+  .js .jobs { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: auto auto 1fr; column-gap: var(--gap); }
+  .js .job { display: contents; }
+  .js .job h3 { grid-column: 1; }
+  .js .job-body { grid-column: 2; grid-row: 1 / span 3; padding-top: var(--s3); }
+  .js .job-body { transition: filter var(--clear) var(--ease), opacity var(--clear) var(--ease); }
+  .js .job:not(.is-open) .job-body { visibility: hidden; opacity: 0; filter: blur(var(--haze)); transition: none; }
+}
+@media (max-width: 899px) {
+  .job { border-top: 1px solid var(--line); }
+  .job-body { padding-bottom: var(--s5); }
+  .js .job:not(.is-open) .job-body { display: none; }
+}

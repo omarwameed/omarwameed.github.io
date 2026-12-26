@@ -1,0 +1,45 @@
+/* First screen. The copy sits on the reading side; the lens scene fills the rest.
+   Scrolling turns the blurred screen to face the visitor and brings it into focus. */
+
+.hero { position: relative; height: 175vh; height: 175svh; }
+.hero-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+.hero-scene, .hero-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-scene { touch-action: pan-y; }
+
+/* Plain picture: stands in until the lens is ready, and stays if WebGL is missing. */
+.hero-scene img[src] { position: absolute; inset-inline-end: -8%; top: 12%; width: 62%; filter: blur(3px); opacity: .8; mask-image: linear-gradient(to top, transparent, #000 40%); }
+.hero-scene img:not([src]) { display: none; }
+.has-lens .hero-scene img { visibility: hidden; }
+
+.hero-copy { position: absolute; inset-inline-start: var(--edge); top: 47%; translate: 0 -50%; width: min(33rem, 36vw); }
+.hero-copy .role { color: var(--accent); font: 400 var(--t-sub)/1.7 var(--body); margin-top: var(--s2); }
+.hero-copy .intro { color: var(--text-2); margin-top: var(--s4); }
+.hero-copy .row { margin-top: var(--s5); }
+
+@media (max-width: 899px) {
+  .hero { height: 150svh; }
+  .hero-copy { top: auto; bottom: 92px; translate: none; inset-inline: var(--edge); width: auto; }
+  [lang="en"] .hero-copy h1 { font-size: min(var(--t-name), 12.2vw); white-space: nowrap; }
+  .hero-copy .intro { margin-top: var(--s2); line-height: 1.7; }
+  .hero-copy .row { margin-top: var(--s4); gap: var(--s1) var(--s4); }
+  .hero-copy .btn { padding-inline: var(--s4); }
+  .hero-scene img { inset-inline: 0; top: 60px; width: 100%; }
+}
+/* small phones: tighter words, so the lens keeps its room */
+@media (max-width: 899px) and (orientation: portrait) and (max-height: 700px) {
+  .hero-copy { bottom: 84px; }
+  .hero-copy .role { font-size: 1rem; margin-top: 0; }
+  .hero-copy .intro { font-size: var(--t-note); line-height: 1.55; margin-top: var(--s1); }
+  .hero-copy .row { margin-top: var(--s2); gap: 0 var(--s2); }
+  .hero-copy .btn { padding-inline: var(--s3); }
+}
+/* phone on its side: little height, so back to two columns */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 520px) {
+  .hero-pin { min-height: 330px; }
+  .hero-copy { top: 49%; bottom: auto; translate: 0 -50%; inset-inline-end: auto; width: 43vw; }
+  .hero-copy h1, [lang="en"] .hero-copy h1 { font-size: 2.1rem; }
+  .hero-copy .role { margin-top: 0; }
+  .hero-copy .intro { margin-top: var(--s1); line-height: 1.6; }
+  .hero-copy .row { margin-top: var(--s2); }
+}
+@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero-pin { position: relative; } }
